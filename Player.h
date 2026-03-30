@@ -22,6 +22,6 @@ class Player {
         int getAttackPower() const;
 
         void displayStatus() const;
-}
+};
 
 #endif
