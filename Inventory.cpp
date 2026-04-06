@@ -18,3 +18,11 @@ bool Inventory::addItem(const Item& item) {
     }
     return false;
 }
+
+void Inventory::display() const {
+    cout << "Inventory (" << itemCount << "/" << capacity << "):" << endl;
+    for (int i = 0; i < itemCount; i++) {
+        cout << " " << i << ". ";
+        items[i].display();
+    }
+}
