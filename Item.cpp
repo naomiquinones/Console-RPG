@@ -6,7 +6,9 @@ using namespace std;
 int Item::totalItems = 0;
 
 Item::Item(string name, int value) : name(name), value(value) {};
-
+Item::~Item() {
+    delete this;
+}
 int Item::getTotalItems() {
     return totalItems;
 }
