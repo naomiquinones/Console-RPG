@@ -10,12 +10,10 @@ Player::Player() {
     attackPower = 10;
 }
 
-Player::Player(string name, int health, int attackPower) {
-    this->name = name;
-    this->health = health;
-    this->maxHealth = health;
-    this->attackPower = attackPower;
-}
+Player::Player(string name, int health, int attackPower)
+    : name(name), health(health), maxHealth(health), attackPower(attackPower), inventory(10) {
+        cout << "Default constructor called for Player " << name << "." << endl;
+    }
 
 Player::~Player() {
     cout << "The object for Player " << name << " has been destroyed." << endl;
@@ -46,4 +44,16 @@ int Player::getAttackPower() const {
 
 void Player::displayStatus() const {
     cout << name << " - HP: " << health << "/" << maxHealth << ", Attack Power: " << attackPower << endl;
+}
+
+void Player::showInventory() const {
+    inventory.display();
+}
+
+void Player::addItem(const Item& item) {
+    if (inventory.addItem(item) == true) {
+        cout << "Added [" << item.getName() << "]" << item.getName() << " to inventory." << endl;
+    } else {
+        cout << "Inventory is full. Could not add [" << item.getName() << "]" << "." << endl;
+    }
 }
