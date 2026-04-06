@@ -6,13 +6,14 @@ Inventory::Inventory(int capacity) : items(new Item[capacity]),capacity(capacity
 
 Inventory::~Inventory() {
     delete[] items;
+    cout << "Inventory has been destroyed." << endl;
 }
 
 bool Inventory::addItem(const Item& item) {
     if (itemCount < capacity) {
         items[itemCount] = item;
         Item::incrementTotalItems();
-        cout << "Added item: [" << item.getName() << "]" << item.getName() << " to inventory." << endl;
+        cout << "Added item: [" << item.getName() << "]" << " to inventory." << endl;
         itemCount++;
         return true;
     }

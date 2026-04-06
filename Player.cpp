@@ -3,12 +3,12 @@
 #include <string>
 using namespace std;
 
-Player::Player() {
-    name = "Hero";
-    health = 100;
-    maxHealth = 100;
-    attackPower = 10;
-}
+Player::Player() :
+    name("Hero"),
+    health(100),
+    maxHealth(100),
+    attackPower(10),
+    inventory(10) {}
 
 Player::Player(string name, int health, int attackPower)
     : name(name), health(health), maxHealth(health), attackPower(attackPower), inventory(10) {
@@ -47,12 +47,15 @@ void Player::displayStatus() const {
 }
 
 void Player::showInventory() const {
+    cout << "--- "<< name << "'s Inventory ---" << endl;
     inventory.display();
+    cout << endl;
+    cout << "Total items added to inventory: " << Item::getTotalItems() << endl;
 }
 
 void Player::addItem(const Item& item) {
     if (inventory.addItem(item) == true) {
-        cout << "Added [" << item.getName() << "]" << item.getName() << " to inventory." << endl;
+        cout << name << " found a [" << item.getName() << "] (Value: " << item.getValue() << ")" << endl;
     } else {
         cout << "Inventory is full. Could not add [" << item.getName() << "]" << "." << endl;
     }
