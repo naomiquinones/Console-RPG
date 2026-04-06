@@ -10,6 +10,7 @@ class Item {
         int value;
     public:
         Item(string name = "Scrap", int value = 0);
+
         static int getTotalItems();
         static void incrementTotalItems();
         string getName() const;

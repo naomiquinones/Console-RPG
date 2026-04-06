@@ -13,7 +13,12 @@ int Item::getTotalItems() {
 void Item::incrementTotalItems() {
     totalItems++;
 }
-
+string Item::getName() const {
+    return name;
+}
+int Item::getValue() const {
+    return value;
+}
 void Item::display() const {
     cout << "Item: " << name << ", Value: " << value << endl;
 }
