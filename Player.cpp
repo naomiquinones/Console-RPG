@@ -16,7 +16,7 @@ Player::Player(string name, int health, int attackPower)
     }
 
 Player::~Player() {
-    cout << "The object for Player " << name << " has been destroyed." << endl;
+    cout << "Player " << name << " has been destroyed." << endl;
 }
 
 void Player::takeDamage(int damage) {
@@ -49,8 +49,6 @@ void Player::displayStatus() const {
 void Player::showInventory() const {
     cout << "--- "<< name << "'s Inventory ---" << endl;
     inventory.display();
-    cout << endl;
-    cout << "Total items added to inventory: " << Item::getTotalItems() << endl;
 }
 
 void Player::addItem(const Item& item) {

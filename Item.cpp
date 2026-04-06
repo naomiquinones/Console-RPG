@@ -20,5 +20,5 @@ int Item::getValue() const {
     return value;
 }
 void Item::display() const {
-    cout << "Item: " << name << ", Value: " << value << endl;
+    cout << "[" << name << "] (Value: " << value << ")" << endl;
 }
