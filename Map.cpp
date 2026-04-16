@@ -1,0 +1,23 @@
+#include "Map.h"
+#include <iostream>
+using namespace std;
+
+Map::Map(int width, int height, Player* player) : 
+    width(width), height(height), playerPtr(player) {
+    playerPtr->setX(1);
+    playerPtr->setY(1);
+
+    char** grid = new char*[height];
+    for (int i = 0; i < height; i++) {
+        grid[i] = new char[width];
+    }
+    for (int r = 0; r < height; r++) {
+        for (int c = 0; c < width; c++) {
+            if (r == 0 || r == height - 1 || c == 0 || c == width - 1) {
+                grid[r][c] = '#';
+            } else {
+                grid[r][c] = '.';
+            }
+        }
+    }
+}
