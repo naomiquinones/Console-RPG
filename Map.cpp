@@ -42,3 +42,12 @@ void Map::draw() const {
         cout << endl;
     }
 }
+
+bool Map::isWall(int x, int y) const {
+    if (x < 0 || x >= width || y < 0 || y >= height) {
+        return true;
+    } else if (grid[y][x] == '#') {
+        return true;
+    }
+    return false;
+}
