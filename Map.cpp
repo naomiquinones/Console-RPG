@@ -29,3 +29,16 @@ Map::~Map() {
     delete[] grid;
     cout << "Deleted map." << endl;
 }
+
+void Map::draw() const {
+    for (int r = 0; r < height; r++) {
+        for (int c = 0; c < width; c++) {
+            if (c == playerPtr->getX() && r == playerPtr->getY()) {
+                cout << '@';
+            } else {
+                cout << grid[r][c];
+            }
+        }
+        cout << endl;
+    }
+}
