@@ -6,7 +6,7 @@
 class Game {
     private:
         Player player;
-        Map gamemap;
+        Map gameMap;
         bool running;
 
         void processInput();
@@ -15,6 +15,7 @@ class Game {
         Game();
         ~Game();
 
+        void clearScreen() const;
         void run();
 };
 
