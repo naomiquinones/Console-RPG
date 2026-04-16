@@ -8,7 +8,7 @@ Player::Player() :
     health(100),
     maxHealth(100),
     attackPower(10),
-    inventory(10) {},
+    inventory(10),
     x(0),
     y(0) {}
 
