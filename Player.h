@@ -12,6 +12,8 @@ class Player {
         int maxHealth;
         int attackPower;
         Inventory inventory;
+        int x;
+        int y;
     public:
         Player();
         Player(string name, int health, int attackPower);
@@ -27,6 +29,12 @@ class Player {
 
         void showInventory() const;
         void addItem(const Item& item);
+        
+        int getX() const;
+        int getY() const;
+        void setX(int newX);
+        void setY(int newY);
+
 };
 
 #endif
