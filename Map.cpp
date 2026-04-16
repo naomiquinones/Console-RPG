@@ -21,3 +21,11 @@ Map::Map(int width, int height, Player* player) :
         }
     }
 }
+
+Map::~Map() {
+    for (int r = 0; r < height; r++) {
+        delete[] grid[r];
+    }
+    delete[] grid;
+    cout << "Deleted map." << endl;
+}
