@@ -9,7 +9,7 @@ Game::Game() : player("Hero", 100, 10),
     player.addItem(Item("Sword", 10));
     player.addItem(Item("Insect Repelling Sleeping Bag", 5));
 
-    cout << "Welcome to the New and ImprovedConsole RPG!" << endl;
+    cout << "Welcome to the New and Improved Console RPG!" << endl << endl;
 }
 
 void Game::processInput() {

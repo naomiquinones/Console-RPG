@@ -7,7 +7,7 @@ Map::Map(int width, int height, Player* player) :
     playerPtr->setX(1);
     playerPtr->setY(1);
 
-    char** grid = new char*[height];
+    this->grid = new char*[height];
     for (int i = 0; i < height; i++) {
         grid[i] = new char[width];
     }
@@ -31,6 +31,7 @@ Map::~Map() {
 }
 
 void Map::draw() const {
+    cout << "Map (" << width << " x " << height << "):" << endl;
     for (int r = 0; r < height; r++) {
         for (int c = 0; c < width; c++) {
             if (c == playerPtr->getX() && r == playerPtr->getY()) {
